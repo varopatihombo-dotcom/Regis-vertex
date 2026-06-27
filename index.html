@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vertex×AEH — Pendaftaran Player ML</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#08050f;--surface:#0e0818;--card:#120a1e;--border:#2a1040;
+  --red:#e8003c;--blue:#1a6aff;--text:#f0eaf8;--muted:#7a6494;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:16px;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(232,0,60,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,106,255,0.04) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;z-index:0;}
+
+header{position:relative;z-index:1;text-align:center;padding:50px 20px 36px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(232,0,60,0.07) 0%,transparent 100%);}
+.logo-hex{width:64px;height:64px;background:linear-gradient(135deg,var(--red),var(--blue));clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:#fff;margin:0 auto 14px;box-shadow:0 0 24px rgba(232,0,60,0.5),0 0 40px rgba(26,106,255,0.3);}
+.logo-name{font-family:'Orbitron',sans-serif;font-size:26px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.logo-sub{font-size:11px;letter-spacing:6px;color:var(--muted);margin-top:4px;}
+.badge{display:inline-block;margin-top:16px;padding:6px 20px;border:1px solid var(--red);border-radius:2px;font-size:11px;letter-spacing:4px;color:var(--red);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 8px rgba(232,0,60,0.3);}50%{box-shadow:0 0 20px rgba(232,0,60,0.7);}}
+
+main{position:relative;z-index:1;max-width:740px;margin:0 auto;padding:44px 20px 80px;}
+.sec-label{font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:5px;color:var(--red);text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--red),transparent);opacity:.4;}
+.sec-title{font-family:'Orbitron',sans-serif;font-size:clamp(18px,5vw,24px);font-weight:900;margin-bottom:28px;}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:32px;position:relative;overflow:hidden;margin-bottom:20px;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--blue));}
+.card-title{font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:8px;}
+.dot{width:7px;height:7px;background:var(--red);border-radius:50%;box-shadow:0 0 6px var(--red);animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+.row.full{grid-template-columns:1fr;}
+.field{display:flex;flex-direction:column;gap:5px;}
+label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+label .req{color:var(--red);}
+input,select,textarea{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:11px 13px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:500;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;}
+input::placeholder,textarea::placeholder{color:var(--muted);}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(232,0,60,.12);}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e8003c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;cursor:pointer;}
+select option{background:var(--card);}
+textarea{resize:vertical;min-height:80px;}
+.err{color:#ff4466;font-size:10px;letter-spacing:1px;display:none;margin-top:2px;}
+.has-error input,.has-error select{border-color:#ff4466;}
+.has-error .err{display:block;}
+
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;}
+.role-btn{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .2s;font-family:'Rajdhani',sans-serif;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:1px;user-select:none;}
+.role-btn:hover{border-color:var(--blue);color:var(--text);}
+.role-btn.active{border-color:var(--blue);background:rgba(26,106,255,.12);color:#6aadff;box-shadow:0 0 10px rgba(26,106,255,.2);}
+.role-icon{font-size:18px;display:block;margin-bottom:3px;}
+
+.rank-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px;}
+.rank-btn{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:10px 4px;text-align:center;cursor:pointer;transition:all .2s;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);user-select:none;}
+.rank-btn:hover{border-color:var(--red);}
+.rank-btn.active{border-color:var(--red);color:var(--red);background:rgba(232,0,60,.08);box-shadow:0 0 8px rgba(232,0,60,.25);}
+.rank-icon{font-size:16px;display:block;margin-bottom:2px;}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:22px 0;}
+
+.agree-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+.chk-box{width:18px;height:18px;min-width:18px;background:var(--surface);border:1px solid var(--border);border-radius:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px;}
+.chk-box.on{background:var(--red);border-color:var(--red);}
+.chk-box svg{display:none;}
+.chk-box.on svg{display:block;}
+.agree-txt{font-size:13px;color:var(--muted);line-height:1.5;}
+.agree-txt a{color:var(--red);text-decoration:none;}
+
+#submitBtn{width:100%;padding:17px;background:linear-gradient(90deg,var(--red),var(--blue));border:none;border-radius:3px;font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;letter-spacing:4px;color:#fff;cursor:pointer;transition:all .3s;text-transform:uppercase;margin-top:28px;display:block;}
+#submitBtn:hover{box-shadow:0 0 28px rgba(232,0,60,.5),0 0 50px rgba(26,106,255,.3);transform:translateY(-1px);}
+#submitBtn:active{transform:translateY(0);}
+#submitBtn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,5,15,.92);z-index:100;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--card);border:1px solid var(--red);border-radius:4px;padding:44px 36px;text-align:center;max-width:420px;width:100%;box-shadow:0 0 50px rgba(232,0,60,.25);animation:min .3s ease;}
+@keyframes min{from{opacity:0;transform:scale(.9) translateY(16px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal-icon{width:66px;height:66px;background:linear-gradient(135deg,var(--red),var(--blue));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px;}
+.modal h2{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:10px;background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.modal p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px;}
+.modal-id{background:var(--surface);border:1px solid var(--border);padding:10px 18px;border-radius:2px;font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:3px;color:var(--red);margin-bottom:24px;}
+.modal-close{padding:11px 28px;background:transparent;border:1px solid var(--red);border-radius:2px;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:4px;color:var(--red);cursor:pointer;transition:all .2s;}
+.modal-close:hover{background:rgba(232,0,60,.1);}
+.wa-btn{display:block;padding:14px 28px;background:linear-gradient(90deg,#25d366,#128c7e);border-radius:3px;font-family:"Orbitron",sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;color:#fff;text-decoration:none;transition:all .2s;margin-bottom:12px;}
+.wa-btn:hover{box-shadow:0 0 20px rgba(37,211,102,.4);transform:translateY(-1px);}
+
+footer{position:relative;z-index:1;text-align:center;padding:22px 20px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);letter-spacing:2px;}
+footer span{color:var(--red);}
+
+@media(max-width:580px){
+  .row{grid-template-columns:1fr;}
+  .role-grid{grid-template-columns:repeat(2,1fr);}
+  .rank-grid{grid-template-columns:repeat(2,1fr);}
+  .card{padding:22px 16px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-hex">V×A</div>
+  <div class="logo-name">VERTEX×AEH</div>
+  <div class="logo-sub">ESPORT ORGANIZATION</div>
+  <div class="badge">OPEN RECRUITMENT — MOBILE LEGENDS</div>
+</header>
+
+<main>
+  <div class="sec-label">Formulir Pendaftaran</div>
+  <div class="sec-title">Daftarkan Dirimu</div>
+
+  <!-- DATA DIRI -->
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Data Pribadi</div>
+    <div class="row">
+      <div class="field" id="f-nama">
+        <label>Nama Lengkap <span class="req">*</span></label>
+        <input type="text" id="nama" placeholder="Nama asli kamu"/>
+        <span class="err">Nama wajib diisi</span>
+      </div>
+      <div class="field" id="f-usia">
+        <label>Usia <span class="req">*</span></label>
+        <input type="number" id="usia" placeholder="Contoh: 19" min="13"/>
+        <span class="err">Usia wajib diisi (min. 13)</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field" id="f-wa">
+        <label>No. WhatsApp <span class="req">*</span></label>
+        <input type="tel" id="wa" placeholder="08xxxxxxxxxx"/>
+        <span class="err">Nomor WA wajib diisi</span>
+      </div>
+      <div class="field">
+        <label>Kota / Domisili</label>
+        <input type="text" id="kota" placeholder="Contoh: Banda Aceh"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- AKUN ML -->
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Akun Mobile Legends</div>
+    <div class="row">
+      <div class="field" id="f-nick">
+        <label>In-Game Nickname <span class="req">*</span></label>
+        <input type="text" id="nickname" placeholder="Nickname ML kamu"/>
+        <span class="err">Nickname wajib diisi</span>
+      </div>
+      <div class="field" id="f-uid">
+        <label>User ID (UID) <span class="req">*</span></label>
+        <input type="text" id="uid" placeholder="Contoh: 123456789"/>
+        <span class="err">UID wajib diisi</span>
+      </div>
+    </div>
+    <div class="row full">
+      <div class="field" id="f-server">
+        <label>Server <span class="req">*</span></label>
+        <select id="server">
+          <option value="">— Pilih Server —</option>
+          <option>Server Indonesia (1)</option>
+          <option>Server Indonesia (2)</option>
+          <option>Server Indonesia (3)</option>
+          <option>Server Singapore</option>
+        </select>
+        <span class="err">Server wajib dipilih</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field" id="f-rank">
+      <label>Rank Tertinggi <span class="req">*</span></label>
+      <div class="rank-grid">
+        <div class="rank-btn" data-val="Epic"><span class="rank-icon">🥉</span>Epic</div>
+        <div class="rank-btn" data-val="Legend"><span class="rank-icon">🥈</span>Legend</div>
+        <div class="rank-btn" data-val="Mythic"><span class="rank-icon">🥇</span>Mythic</div>
+        <div class="rank-btn" data-val="Glory"><span class="rank-icon">👑</span>Glory</div>
+      </div>
+      <input type="hidden" id="rank"/>
+      <span class="err" id="rank-err">Rank wajib dipilih</span>
+    </div>
+    <div class="row full" style="margin-top:16px">
+      <div class="field">
+        <label>Total Stars / Points (opsional)</label>
+        <input type="text" id="stars" placeholder="Contoh: Mythic 150 stars"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- POSISI -->
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Posisi & Skill</div>
+    <div class="field" id="f-role">
+      <label>Role Utama <span class="req">*</span></label>
+      <div class="role-grid">
+        <div class="role-btn" data-val="Roamer"><span class="role-icon">🛡️</span>Roamer</div>
+        <div class="role-btn" data-val="Gold Lane"><span class="role-icon">🏹</span>Gold Lane</div>
+        <div class="role-btn" data-val="EXP Lane"><span class="role-icon">⚔️</span>EXP Lane</div>
+        <div class="role-btn" data-val="Mid Lane"><span class="role-icon">🔮</span>Mid Lane</div>
+        <div class="role-btn" data-val="Jungler"><span class="role-icon">🌿</span>Jungler</div>
+        <div class="role-btn" data-val="Flex"><span class="role-icon">⚡</span>Flex</div>
+      </div>
+      <input type="hidden" id="role"/>
+      <span class="err" id="role-err">Role wajib dipilih</span>
+    </div>
+    <div class="row full" style="margin-top:16px">
+      <div class="field">
+        <label>Hero Andalan (maks. 3 hero)</label>
+        <input type="text" id="hero" placeholder="Contoh: Fanny, Gusion, Lancelot"/>
+      </div>
+    </div>
+    <div class="row full">
+      <div class="field">
+        <label>Link Highlight Gameplay (opsional)</label>
+        <input type="url" id="linkgame" placeholder="https://youtube.com/..."/>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="row full">
+      <div class="field">
+        <label>Pengalaman Turnamen / Tim Sebelumnya</label>
+        <textarea id="pengalaman" placeholder="Ceritakan pengalaman kompetitifmu (opsional)..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSETUJUAN -->
+  <div class="card">
+    <div class="card-title"><span class="dot"></span> Persetujuan</div>
+    <div class="agree-row">
+      <div class="chk-box" id="box1">
+        <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="agree-txt">Saya menyetujui <a href="#">Syarat & Ketentuan</a> serta <a href="#">Aturan Tim</a> Vertex×AEH.</span>
+    </div>
+    <div class="agree-row">
+      <div class="chk-box" id="box2">
+        <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span class="agree-txt">Saya bersedia berlatih secara rutin dan mengikuti jadwal yang ditetapkan tim.</span>
+    </div>
+    <span class="err" id="agree-err" style="display:none;margin-top:4px">Centang kedua persetujuan untuk melanjutkan</span>
+    <button type="button" id="submitBtn">⚡ DAFTAR SEKARANG</button>
+  </div>
+</main>
+
+<footer>&copy; 2026 <span>VERTEX×AEH</span> — All Rights Reserved</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h2>TERIMA KASIH!</h2>
+    <p>Pendaftaran kamu berhasil diterima.<br>Nanti akan dihubungi oleh admin kami. Tetap semangat dan jaga performa kamu! 🎮</p>
+    <div class="modal-id" id="modal-id">ID Pendaftaran: VXA-000000</div>
+    <a id="waBtn" href="#" target="_blank" class="wa-btn">💬 KONFIRMASI VIA WHATSAPP</a>
+    <button class="modal-close" id="closeBtn">TUTUP</button>
+  </div>
+</div>
+
+<script>
+// Checkbox
+var c1 = false, c2 = false;
+document.getElementById('box1').addEventListener('click', function(){
+  c1 = !c1;
+  this.classList.toggle('on', c1);
+  document.getElementById('agree-err').style.display = 'none';
+});
+document.getElementById('box2').addEventListener('click', function(){
+  c2 = !c2;
+  this.classList.toggle('on', c2);
+  document.getElementById('agree-err').style.display = 'none';
+});
+
+// Role
+document.querySelectorAll('.role-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.role-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('role').value = btn.getAttribute('data-val');
+    document.getElementById('f-role').classList.remove('has-error');
+    document.getElementById('role-err').style.display = 'none';
+  });
+});
+
+// Rank
+document.querySelectorAll('.rank-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.rank-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('rank').value = btn.getAttribute('data-val');
+    document.getElementById('f-rank').classList.remove('has-error');
+    document.getElementById('rank-err').style.display = 'none';
+  });
+});
+
+// Clear error on type
+['nama','usia','wa','nickname','uid','server'].forEach(function(id){
+  var el = document.getElementById(id);
+  if(el) el.addEventListener('input', function(){
+    var f = el.closest('.field');
+    if(f) f.classList.remove('has-error');
+  });
+});
+
+// Validate
+function validate(){
+  var ok = true;
+  var checks = [
+    {fid:'f-nama', iid:'nama'},
+    {fid:'f-usia', iid:'usia', min:13},
+    {fid:'f-wa',   iid:'wa'},
+    {fid:'f-nick', iid:'nickname'},
+    {fid:'f-uid',  iid:'uid'},
+    {fid:'f-server',iid:'server'},
+  ];
+  checks.forEach(function(c){
+    var el = document.getElementById(c.iid);
+    var fw = document.getElementById(c.fid);
+    var val = el.value.trim();
+    if(!val || (c.min && parseInt(val) < c.min)){
+      fw.classList.add('has-error'); ok = false;
+    } else {
+      fw.classList.remove('has-error');
+    }
+  });
+  if(!document.getElementById('role').value){
+    document.getElementById('f-role').classList.add('has-error');
+    document.getElementById('role-err').style.display = 'block';
+    ok = false;
+  }
+  if(!document.getElementById('rank').value){
+    document.getElementById('f-rank').classList.add('has-error');
+    document.getElementById('rank-err').style.display = 'block';
+    ok = false;
+  }
+  if(!c1 || !c2){
+    document.getElementById('agree-err').style.display = 'block';
+    ok = false;
+  }
+  return ok;
+}
+
+// Submit
+document.getElementById('submitBtn').addEventListener('click', function(){
+  if(!validate()){
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+  var btn = document.getElementById('submitBtn');
+  btn.textContent = '⏳ MENGIRIM...';
+  btn.disabled = true;
+
+  var data = {
+    nama: document.getElementById('nama').value,
+    usia: document.getElementById('usia').value,
+    whatsapp: document.getElementById('wa').value,
+    kota: document.getElementById('kota').value,
+    nickname: document.getElementById('nickname').value,
+    uid: document.getElementById('uid').value,
+    server: document.getElementById('server').value,
+    rank: document.getElementById('rank').value,
+    stars: document.getElementById('stars').value,
+    role: document.getElementById('role').value,
+    hero: document.getElementById('hero').value,
+    link_gameplay: document.getElementById('linkgame').value,
+    pengalaman: document.getElementById('pengalaman').value,
+  };
+
+  fetch('https://formspree.io/f/xvzjanoz', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json','Accept':'application/json'},
+    body: JSON.stringify(data)
+  })
+  .then(function(res){
+    if(res.ok){
+      var id = 'VXA-' + Math.floor(100000 + Math.random()*900000);
+      document.getElementById('modal-id').textContent = 'ID Pendaftaran: ' + id;
+      var nama = document.getElementById('nama').value;
+      var nick = document.getElementById('nickname').value;
+      var uid = document.getElementById('uid').value;
+      var role = document.getElementById('role').value;
+      var rank = document.getElementById('rank').value;
+      var msg = 'Halo Admin Vertex00d7AEH, saya ingin konfirmasi pendaftaran player ML.%0A%0ANama: ' + encodeURIComponent(nama) + '%0ANickname: ' + encodeURIComponent(nick) + '%0AUID: ' + uid + '%0ARole: ' + encodeURIComponent(role) + '%0ARank: ' + encodeURIComponent(rank) + '%0AID Pendaftaran: ' + id;
+      document.getElementById('waBtn').href = 'https://wa.me/6282324513931?text=' + msg;
+      document.getElementById('modal').classList.add('show');
+    } else {
+      alert('Gagal kirim data, coba lagi bro!');
+    }
+    btn.textContent = '⚡ DAFTAR SEKARANG';
+    btn.disabled = false;
+  })
+  .catch(function(){
+    alert('Koneksi bermasalah, cek internet kamu bro!');
+    btn.textContent = '⚡ DAFTAR SEKARANG';
+    btn.disabled = false;
+  });
+});
+
+// Close modal
+document.getElementById('closeBtn').addEventListener('click', function(){
+  document.getElementById('modal').classList.remove('show');
+  document.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(function(el){ el.value=''; });
+  document.querySelectorAll('.role-btn,.rank-btn').forEach(function(el){ el.classList.remove('active'); });
+  document.getElementById('role').value='';
+  document.getElementById('rank').value='';
+  document.getElementById('box1').classList.remove('on');
+  document.getElementById('box2').classList.remove('on');
+  c1=false; c2=false;
+  document.querySelectorAll('.has-error').forEach(function(el){ el.classList.remove('has-error'); });
+});
+</script>
+</body>
+</html>
